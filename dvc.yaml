@@ -1,0 +1,22 @@
+stages:
+  prepare:
+    cmd: python -m src.data_prep
+    deps:
+      - data/raw/telco_churn.csv
+      - src/data_prep.py
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+
+  train:
+    cmd: python -m src.train
+    deps:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - src/train.py
+      - src/data_prep.py
+    outs:
+      - models/best_model.joblib
+    metrics:
+      - reports/metrics.json:
+          cache: false

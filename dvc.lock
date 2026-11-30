@@ -1,0 +1,50 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python -m src.data_prep
+    deps:
+    - path: data/raw/telco_churn.csv
+      hash: md5
+      md5: 0f9de68e012bd3aed5fa7cdc9fc421af
+      size: 977501
+    - path: src/data_prep.py
+      hash: md5
+      md5: 4f62f2cd99837aa48539e433b560df4d
+      size: 3297
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 6d8bab490a320a573e984d02a9cb2fc7
+      size: 178930
+    - path: data/processed/train.csv
+      hash: md5
+      md5: eb3f1ee6f7ab28a9bc49527d585e480f
+      size: 713846
+  train:
+    cmd: python -m src.train
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 6d8bab490a320a573e984d02a9cb2fc7
+      size: 178930
+    - path: data/processed/train.csv
+      hash: md5
+      md5: eb3f1ee6f7ab28a9bc49527d585e480f
+      size: 713846
+    - path: src/data_prep.py
+      hash: md5
+      md5: 4f62f2cd99837aa48539e433b560df4d
+      size: 3297
+    - path: src/train.py
+      hash: md5
+      md5: d681eb1ef8c880dd32dad702854cda95
+      size: 5707
+    outs:
+    - path: models/best_model.joblib
+      hash: md5
+      md5: 674affb139087457ce74f724ea84516e
+      size: 417017
+    - path: reports/metrics.json
+      hash: md5
+      md5: 079e2398e39b7d2b05c2fcac57edd523
+      size: 195
