@@ -1,0 +1,14 @@
+.venv/
+.git/
+.dvc/
+__pycache__/
+*.pyc
+.pytest_cache/
+mlruns/
+mlflow.db
+notebooks/
+data/
+reports/
+tests/
+gha-creds-*.json
+*-key.json

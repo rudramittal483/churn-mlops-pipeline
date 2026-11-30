@@ -7,3 +7,5 @@ mlflow.db
 models/
 reports/
 data/processed/
+gha-creds-*.json
+*-key.json
