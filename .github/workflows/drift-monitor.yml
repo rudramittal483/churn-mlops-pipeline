@@ -1,0 +1,47 @@
+name: Scheduled Data Drift Monitoring
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  monitor-drift:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: Install dependencies & DVC
+        run: |
+          pip install --upgrade pip
+          pip install -e ".[dev]" "dvc>=3.55.0"
+
+      - name: Pull data & model artifacts from DagsHub
+        env:
+          DAGSHUB_USER: ${{ secrets.DAGSHUB_USER }}
+          DAGSHUB_TOKEN: ${{ secrets.DAGSHUB_TOKEN }}
+        run: |
+          dvc remote modify origin --local auth basic
+          dvc remote modify origin --local user "$DAGSHUB_USER"
+          dvc remote modify origin --local password "$DAGSHUB_TOKEN"
+          dvc pull
+
+      - name: Run Evidently drift report
+        run: python -m src.monitor
+
+      - name: Upload drift reports as artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidently-drift-reports
+          path: |
+            reports/drift_baseline.html
+            reports/drift_simulated.html
+            reports/drift_simulated.json
+          retention-days: 30

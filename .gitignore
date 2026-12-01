@@ -9,3 +9,6 @@ reports/
 data/processed/
 gha-creds-*.json
 *-key.json
+reports/*.html
+reports/drift_*.json
+churn_mlops_pipeline.egg-info/
